@@ -22,7 +22,7 @@ app.use(express.json());
 app.use(cors());
 
 // Serve static HTML files
-app.use(express.static(path.join(__dirname, '..')));
+// app.use(express.static(path.join(__dirname, '..')));
 
 // Import and mount API modules
 const aboutApi = require('./pages/about');
