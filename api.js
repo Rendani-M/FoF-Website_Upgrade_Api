@@ -3,9 +3,10 @@ const cors = require('cors');
 const admin = require('firebase-admin');
 const path = require('path');
 
-
 // Initialize Firebase Admin
-const serviceAccount = require( './serviceAccountKey.json'); // Your downloaded key
+// const serviceAccount = require( './serviceAccountKey.json'); // Your downloaded key
+const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
+
 admin.initializeApp({
   credential: admin.credential.cert(serviceAccount)
 });
@@ -14,7 +15,7 @@ const db = admin.firestore();
 
 // Set up Express app
 const app = express();
-const port = 3000;
+const port = process.env.PORT || 3000;
 
 // Middleware to parse JSON bodies
 app.use(express.json());
