@@ -1,0 +1,4 @@
+serviceAccountKey.json
+firebase-admin-sdk.json
+# Dependency directories
+node_modules/
